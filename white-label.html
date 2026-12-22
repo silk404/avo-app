@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>AIX: your knowledge, as your own app</title>
+<meta name="description" content="Create a learning app with your name, colours and content. Each one has its own database and its own dashboard.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--c:#0f766e;--c-edge:#0a5750;--c-ink:#fff;--c-soft:#e3f1ef;--c-text:#0f766e;--accent:var(--c);--accent-edge:var(--c-edge);--on-accent:var(--c-ink)}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--c);color:var(--c-ink);font-weight:850}
+.bar nav a[aria-current]{background:var(--c-soft);color:var(--ink)}.chip .fill{background:var(--c)}
+.hero{background:var(--c-soft);transition:background .3s}.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,6vw,84px);align-items:center;padding-block:clamp(48px,6vw,84px)}
+.hero .lead{margin:20px 0 30px;max-width:50ch}
+.kit{background:#fff;border-radius:26px;padding:clamp(18px,3vw,30px);display:grid;gap:20px;border:2px solid #0000000f;border-bottom-width:6px}
+.kit fieldset{border:0;padding:0;margin:0}.kit legend,.kit label.f{font-weight:720;color:var(--ink);margin-bottom:9px;padding:0;display:block}
+.kit input[type=text]{width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:9px 14px;color:var(--ink);font-weight:650}
+.pick{display:flex;flex-wrap:wrap;gap:9px}.pick button{padding:10px 16px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;font-weight:700;color:var(--ink)}.pick button[aria-pressed=true]{border-color:var(--c);background:var(--c-soft)}
+.sw button{width:46px;height:46px;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.two{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+.scr{background:#fff;min-height:580px;display:flex;flex-direction:column;border-radius:33px;color:#4B4B4B}
+.scr .top{display:flex;gap:7px;padding:22px 16px 8px}.scr .top .chip{height:34px;padding:0 11px;font-size:.84rem}
+.scr h3{padding:6px 18px 10px;font-size:1.35rem}.meter{margin:0 18px 18px;height:20px;border-radius:12px;background:var(--c-soft);overflow:hidden}.meter div{height:100%;width:62%;background:var(--c);border-radius:12px}
+.les{margin:0 16px;border:2px solid var(--c);border-radius:20px;overflow:hidden}.cov{height:150px;background:var(--c);color:var(--c-ink);display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;position:relative;overflow:hidden}
+.cov::before,.cov::after{content:"";position:absolute;border-radius:50%;background:currentColor;opacity:.12}.cov::before{width:150px;height:150px;right:-30px;top:-50px}.cov::after{width:90px;height:90px;left:-20px;bottom:-34px}
+.cov b{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--c-ink);color:var(--c);font-size:1.7rem;font-weight:850;flex:none}.cov span{font-weight:820;font-size:1.25rem;line-height:1.1;overflow-wrap:anywhere;max-width:150px}
+.les div.i{padding:13px 16px 16px}.les p{font-size:.95rem}.les strong{color:var(--ink);font-size:1.07rem;line-height:1.25;display:block}
+.say{display:flex;gap:10px;align-items:flex-end;padding:16px;margin-top:auto}.say .mark{flex:none;border-radius:50%}.say p{background:var(--c-soft);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}.own ul{list-style:none;margin:20px 0 0;padding:0}.own li{padding:14px 0;border-top:2px solid var(--line)}.own li b{color:var(--ink);display:block}
+.wiz{background:var(--navy);color:#cdd6e6}.wiz h2,.wiz h3{color:#fff}.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(20px,4vw,52px)}
+.steps b{display:grid;place-items:center;width:62px;height:57px;border-radius:50%;background:var(--c);box-shadow:0 7px 0 var(--c-edge),0 0 0 2px #ffffff30;color:var(--c-ink);font-size:1.4rem;font-weight:850;margin-bottom:22px}.steps h3{margin-bottom:6px}
+.use{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,80px)}.use [role=tablist]{display:grid;gap:10px;align-content:start}
+.use [role=tab]{text-align:left;padding:15px 20px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:#fff;color:var(--ink);font-weight:720}.use [role=tab][aria-selected=true]{background:var(--c-soft);border-color:var(--c)}
+.use .p{display:grid;gap:18px;align-content:center}.use dl{margin:0;display:grid;gap:16px}.use dt{font-weight:760;color:var(--ink)}.use dd{margin:2px 0 0}
+.faq details{border-top:2px solid var(--line);padding:18px 0}.faq summary{font-weight:760;color:var(--ink);font-size:1.12rem;cursor:pointer}.faq p{margin-top:10px}
+.end{background:var(--c-soft);text-align:center}.end .wrap{display:grid;justify-items:center;gap:20px}
+@media(max-width:900px){.hero .wrap,.own,.use{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps,.two{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="brand" href="white-label.html"><span class="mark" data-l>N</span>AIX</a>
+<nav aria-label="Pages"><a href="avo.html">The app</a><a href="dashboard.html">The dashboard</a><a href="white-label.html" aria-current="page">Your own app</a><a class="book" href="https://calendly.com/hihowareyou404-proton/30min">Book a demo</a></nav>
+<div class="hud" aria-label="Your progress on this page"><div class="chip" id="c-lvl"><span>LVL <span id="h-lvl">1</span></span><span class="track"><span class="fill" id="h-fill" style="display:block"></span></span></div><div class="chip" id="c-xp"><span id="h-xp">0</span> XP</div></div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div><h1>Your knowledge, as an app with your name on it.</h1><p class="lead">Pick a subject, a name and a colour. This whole page becomes yours while you try it.</p>
+  <div class="kit"><fieldset><legend>Subject</legend><div class="pick" id="sub"></div></fieldset>
+  <div class="two"><div><label class="f" for="nm">App name</label><input type="text" id="nm" maxlength="22"></div><div><label class="f" for="ch">Guide’s name</label><input type="text" id="ch" maxlength="12"></div></div>
+  <fieldset><legend>Colour</legend><div class="pick sw" id="sw"></div></fieldset>
+  <div class="row"><a class="btn" href="https://calendly.com/hihowareyou404-proton/30min">Talk about <span data-n style="margin-left:-4px">it</span></a></div></div></div>
+  <div><div class="phone"><div class="scr"><div class="top"><span class="chip">LVL 3</span><span class="chip"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.600C17.400 7.400 23.800 10.800 25 17.600 26.200 24.400 21.600 29.400 16 29.400S5.800 24.800 7 18.400c.6-3.200 2.600-5.400 4.200-6.800 0 2.800 1.200 4.400 2.600 5C12.800 11.200 14.200 6.400 16 2.600Z" fill="#FF9600" stroke="#E07400" stroke-width="1.400"/></svg>5</span></div><h3>Good morning, Sam</h3><div class="meter"><div></div></div><div class="les"><div class="cov"><b data-l>N</b><span data-n></span></div><div class="i"><strong id="lt"></strong><p id="lm"></p></div></div><div class="say"><span class="mark" id="cl"></span><p id="cs"></p></div></div></div><p class="src" style="text-align:center;margin:16px auto 0">A preview drawn by this page. Nothing you type is sent.</p></div>
+</div></section>
+
+<section class="sec"><div class="wrap"><div class="head"><h2>Shared engine, separate everything else</h2><p class="lead">You get a platform that already works, and none of your data sits next to anyone else’s.</p></div>
+<div class="own"><div><h3>What every app gets</h3><ul><li><b>Lessons, quizzes and a questionnaire</b>The first questions shape what each learner sees.</li><li><b>Levels, points and streaks</b>With the limits that keep them healthy already set, and adjustable.</li><li><b>A guide that answers from your course</b>AI starts switched off. You decide if and when to turn it on.</li><li><b>A dashboard for your team</b>Write, review and publish without a developer.</li></ul></div>
+<div><h3>What belongs only to you</h3><ul><li><b>Your database</b>One per app, with its own keys.</li><li><b>Your learners</b>Their accounts and progress are never mixed with another app’s.</li><li><b>Your content</b>Nothing from Avo appears in your app, and nothing of yours appears elsewhere.</li><li><b>Your spending limit</b>A ceiling per day and month. At zero, no AI call is made.</li></ul></div></div></div></section>
+
+<section class="sec wiz"><div class="wrap"><div class="head"><h2>Six steps to a working app</h2><p class="lead">This is the real order inside the builder.</p></div>
+<ol class="steps"><li><b>1</b><h3>Identity</h3><p>The name, what it is about and who guides the learner.</p></li><li><b>2</b><h3>Languages</h3><p>Choose one or several, and which comes first.</p></li><li><b>3</b><h3>App identifiers</h3><p>The icon, its colours and the names the stores will need.</p></li><li><b>4</b><h3>Parts</h3><p>Turn products, places, recipes or a challenge on or off.</p></li><li><b>5</b><h3>Starter course</h3><p>You write a first lesson of two to four screens and one question.</p></li><li><b>6</b><h3>Review</h3><p>Check it all, press create, and watch the server, dashboard and app start.</p></li></ol></div></section>
+
+<section class="sec"><div class="wrap"><div class="head"><h2>Good for knowledge people need to use every day</h2></div>
+<div class="use"><div role="tablist" aria-label="Who it is for" aria-orientation="vertical" id="ut"><button role="tab">Charities and movements</button><button role="tab">Health and habit programmes</button><button role="tab">Schools and trainers</button><button role="tab">Agencies</button></div><div class="p" role="tabpanel" aria-live="polite" id="up"></div></div></div></section>
+
+<section class="sec wiz" id="sprint"><div class="wrap own" style="align-items:center"><div><h2>Start small: the first-lesson sprint</h2><p class="lead" style="margin:18px 0 28px">Before you commit to an app, see one with your own material in it.</p><a class="btn" href="https://calendly.com/hihowareyou404-proton/30min">Plan my sprint</a></div><ul style="margin:0"><li><b style="color:#fff">You bring one document</b>A guide, a workshop or a PDF that you have the right to use.</li><li><b style="color:#fff">We build a working preview</b>Your name, your colours, one real lesson and its quiz.</li><li><b style="color:#fff">You try it live with us</b>Then decide whether to go on. If you do, the sprint fee counts toward the set-up.</li></ul></div></section>
+
+<section class="sec"><div class="wrap faq"><h2 style="margin-bottom:28px">Fair questions</h2>
+<details><summary>Has this been used for something other than Avo?</summary><p>Yes, in testing. We have built other test apps with it on very different subjects. None of them is public yet.</p></details>
+<details><summary>Will my app be in the App Store and Google Play?</summary><p>That is the goal, under your own accounts. We have not published one yet, so the first partners will go through that step with us.</p></details>
+<details><summary>Does the AI write my course?</summary><p>It can help draft and translate. You write the starter lesson, and a person approves everything before learners see it.</p></details>
+<details><summary>What do you need from me?</summary><p>Material you have the right to use, one person to write and one to approve. For health topics, a qualified professional has to review the content.</p></details></div></section>
+
+<section class="sec end"><div class="wrap"><span class="mark" data-l style="width:92px;height:92px;border-radius:26px;font-size:2.900rem">D</span><h2><span data-n></span> could start with one lesson.</h2><p class="lead">Bring a subject and thirty minutes. We will set up the first version together.</p><a class="btn" href="https://calendly.com/hihowareyou404-proton/30min">Book a 30-minute session</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><strong style="color:#fff;font-size:1.2rem">AIX</strong><small>A product of Okinawa. © 2026. All rights reserved.</small></div><nav aria-label="Footer"><a href="avo.html">The app</a><a href="dashboard.html">The dashboard</a><a href="white-label.html">Your own app</a></nav></div></footer>
+<div class="toast" role="status"><span class="mark" data-l>N</span><span id="tt"></span></div>
+<script src="assets/game.js"></script><script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+/* the toast here holds two spans: send the text to the second one */
+{const t=$('.toast'),q=t.querySelector.bind(t);t.querySelector=s=>s==='span'?$('#tt'):q(s)}
+const T=[['Better sleep','Nightfall','Luna','#0f766e','A calmer last hour','6 min, up to 60 XP','What did you do in the hour before bed yesterday?'],['Music theory','Tempo','Clef','#facc15','Hear the difference: major and minor','8 min, up to 80 XP','Hum the tune you like most. Does it sound bright or sad?'],['Gardening','Sprout','Fern','#2f855a','When to water, and when to wait','7 min, up to 70 XP','Touch the soil. Is it damp under the surface?'],['Money basics','Pocket','Penny','#3b4fd8','Your first budget','5 min, up to 50 XP','What did you spend most on this week?'],['Something else','My course','Guide','#c2410c','Your first lesson','5 min, up to 50 XP','Hello! What would you like to learn today?']];
+const C=[['Teal','#0f766e'],['Yellow','#facc15'],['Green','#2f855a'],['Blue','#3b4fd8'],['Rust','#c2410c'],['Slate','#1e293b'],['Magenta','#a21caf']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),mix=(h,t,k)=>hex(rgb(h).map((v,i)=>v+(rgb(t)[i]-v)*k));
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+function paint(h){const s=document.documentElement.style;s.setProperty('--c',h);s.setProperty('--c-edge',mix(h,'#000000',.28));s.setProperty('--c-soft',mix(h,'#ffffff',.87));s.setProperty('--c-ink',1.05/(lum(h)+.05)>=4.5?'#ffffff':'#1a1a2e');$$('#sw button').forEach((b,i)=>b.setAttribute('aria-pressed',C[i][1]===h))}
+function words(){const n=$('#nm').value.trim()||'Your app',g=$('#ch').value.trim()||'Guide';$$('[data-n]').forEach(e=>e.textContent=n);$$('[data-l]').forEach(e=>e.textContent=[...n][0].toUpperCase());$('#cl').textContent=[...g][0].toUpperCase()}
+function subject(i,first){const t=T[i];$('#nm').value=t[1];$('#ch').value=t[2];$('#lt').textContent=t[4];$('#lm').textContent=t[5];$('#cs').textContent=t[6];$$('#sub button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));paint(t[3]);words();if(!first)Game.earn('sub',40,'That already looks like an app.')}
+$('#sub').innerHTML=T.map(t=>`<button type="button">${t[0]}</button>`).join('');$('#sw').innerHTML=C.map(c=>`<button type="button" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+$$('#sub button').forEach((b,i)=>b.onclick=()=>subject(i));$$('#sw button').forEach((b,i)=>b.onclick=()=>{paint(C[i][1]);Game.earn('col',30,'Your colour, everywhere.')});
+$('#nm').oninput=()=>{words();Game.earn('name',40,'It has your name now.')};$('#ch').oninput=words;subject(0,true);
+const U=[['Turn a campaign into a daily companion','Supporters who said yes once and then hear nothing.','The questionnaire finds out why they care, and lessons follow that reason.','How many come back after 30 days.'],['Be there between appointments','Good advice that is forgotten by Thursday.','Small lessons, a streak and a guide that only speaks from reviewed material.','Lessons finished per week, and what people ask.'],['Keep a class going after the class','Workshops people enjoy and do not practise.','Quizzes that reward understanding, and levels that open in order.','First-try scores by topic.'],['Offer apps without building an app team','Clients who ask for an app with a small budget.','One builder, a separate app and dashboard for each client.','Time from first meeting to first lesson.']];
+tabs($('#ut'),(i,first)=>{const u=U[i];$('#up').innerHTML=`<h3 style="font-size:1.7rem">${u[0]}</h3><dl><div><dt>The problem</dt><dd>${u[1]}</dd></div><div><dt>What the app does</dt><dd>${u[2]}</dd></div><div><dt>What to measure</dt><dd>${u[3]}</dd></div></dl>`;if(!first)Game.earn('u'+i,10,'')});
+</script></body></html>

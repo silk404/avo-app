@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>Aivo Dash: run a learning app without a developer</title>
+<meta name="description" content="Write lessons, review them, publish them and see what they cost. The app follows without a store update.">
+<link rel="icon" href="assets/img/avo.webp"><link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--bg:oklch(.14 .015 155);--card:oklch(.18 .015 155);--card2:oklch(.22 .02 155);--edge:oklch(.31 .025 155);--fg:oklch(.95 .01 150);--dim:oklch(.77 .02 155);--go:oklch(.68 .17 148)}
+body{background:var(--bg);color:var(--dim)}h1,h2,h3{color:var(--fg)}a{color:#9be15d}
+.bar{background:oklch(.14 .015 155/.96);border-color:var(--edge)}.brand{color:var(--fg)}.bar nav a{color:var(--dim)}.bar nav a:hover{background:var(--card2)}.bar nav a[aria-current]{background:var(--card2);color:#b8f27a}
+.btn.alt{background:var(--card2);color:var(--fg);border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}
+.hero{padding-block:clamp(56px,7vw,92px) 40px;display:grid;gap:22px}.hero h1{max-width:15ch}.hero .lead{max-width:54ch}
+.desk{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start;padding-bottom:clamp(72px,9vw,120px)}
+.ed{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,3vw,32px)}
+.quest{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.quest li{font-weight:680;font-size:.95rem;color:var(--dim)}.quest li::before{content:"";display:block;height:10px;border-radius:10px;background:var(--card2);margin-bottom:9px;transition:background .3s}
+.quest .past::before{background:var(--green)}.quest .is{color:var(--fg)}.quest .is::before{background:var(--gold)}
+.ed label{display:grid;gap:7px;font-weight:680;color:var(--fg);margin-bottom:18px}.ed input[type=text],.ed select{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--fg)}
+.ed .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ed input[type=range]{width:100%;accent-color:var(--green);height:32px}.ed :disabled{opacity:.6}
+.note{min-height:3.2em;margin:4px 0 18px}
+.log{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--edge);list-style:none;display:grid;gap:6px;font-size:.97rem;min-height:150px;align-content:start}.log b{color:var(--fg)}
+.screen{background:#F8FAFC;color:#4B4B4B;min-height:548px;display:flex;flex-direction:column;border-radius:33px}
+.screen .cov{height:176px;width:100%;object-fit:cover}.screen .bd{padding:20px;text-align:center;flex:1}.screen h3{color:#2C3E50;font-size:1.5rem;overflow-wrap:anywhere}.screen .kind{color:var(--green-ink);font-weight:760;margin-bottom:6px}
+.screen .card{background:#fff;border-radius:16px;box-shadow:0 6px 18px #0f346014;padding:16px;text-align:left;margin-top:18px;font-size:.97rem;line-height:1.5}.screen .xp{font-weight:760;margin-top:16px;color:var(--ink)}
+.screen .go{margin:0 18px 22px;background:var(--green);color:var(--on-green);border-radius:16px;padding:14px;text-align:center;font-weight:780}
+.fresh{animation:glow 1.1s}@keyframes glow{0%{box-shadow:0 0 0 0 #58cc02}100%{box-shadow:0 0 0 34px #58cc0200}}
+.cap{text-align:center;margin:16px auto 0;font-size:.97rem}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,76px);align-items:center}.split+.split{margin-top:clamp(64px,9vw,112px)}.split.flip{grid-template-columns:1.2fr .8fr}
+.split .tx{display:grid;gap:16px}.shot{border:1px solid var(--edge);border-radius:16px;width:100%}
+.band{background:var(--card)}
+.look{list-style:none;margin:0;padding:0;display:grid;gap:18px}.look li{display:grid;grid-template-columns:58px 1fr;gap:18px;align-items:center}.look b{display:grid;place-items:center;width:54px;height:50px;border-radius:50%;background:var(--green);box-shadow:0 6px 0 var(--green-edge);color:var(--on-green);font-size:1.2rem}.look li:last-child b{background:var(--gold);box-shadow:0 6px 0 var(--gold-edge)}.look strong{display:block;color:var(--fg)}
+.roles{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,5vw,64px)}.roles [role=tablist]{display:grid;gap:10px;align-content:start}
+.roles [role=tab]{text-align:left;padding:16px 20px;border-radius:16px;border:1px solid var(--edge);border-bottom-width:4px;background:var(--bg);color:var(--fg);font-weight:720}.roles [role=tab][aria-selected=true]{background:var(--green);border-color:var(--green-edge);color:var(--on-green)}
+.roles ul{display:grid;gap:14px;padding-left:20px;margin:18px 0 0}.roles li::marker{color:var(--go)}
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,48px);padding:0;margin:0;list-style:none}.start b{display:grid;place-items:center;width:62px;height:57px;border-radius:50%;background:var(--green);box-shadow:0 7px 0 var(--green-edge);color:var(--on-green);font-size:1.45rem;font-weight:850;margin-bottom:22px}.start h3{margin-bottom:8px}
+.end{text-align:center}.end .wrap{display:grid;justify-items:center;gap:20px}
+@media(max-width:900px){.desk,.split,.split.flip,.roles,.start{grid-template-columns:1fr}.split.flip .tx{order:-1}}
+@media(max-width:560px){.ed .two{grid-template-columns:1fr;gap:0}.quest li{font-size:.85rem}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="brand" href="dashboard.html"><img src="assets/img/avo.webp" alt="">Aivo Dash</a>
+<nav aria-label="Pages"><a href="avo.html">The app</a><a href="dashboard.html" aria-current="page">The dashboard</a><a href="white-label.html">Your own app</a><a class="book" href="https://calendly.com/hihowareyou404-proton/30min">Book a demo</a></nav>
+<div class="hud" aria-label="Your progress on this page"><div class="chip" id="c-lvl"><span>LVL <span id="h-lvl">1</span></span><span class="track"><span class="fill" id="h-fill" style="display:block"></span></span></div><div class="chip" id="c-xp"><span id="h-xp">0</span> XP</div></div></div></header>
+<main id="main">
+<section class="wrap hero"><h1>Edit it here. It changes in their hands.</h1><p class="lead">Aivo Dash is where a team writes, checks and publishes everything inside a learning app. No developer and no store update between an idea and the learner.</p>
+<div class="row"><a class="btn" href="https://calendly.com/hihowareyou404-proton/30min">Book a walkthrough</a><a class="btn alt" href="#desk">Publish a lesson yourself</a></div></section>
+
+<section class="wrap desk" id="desk">
+  <div class="ed"><ol class="quest" id="quest"><li>Write</li><li>Review</li><li>Approve</li><li>Live</li></ol>
+    <label>Lesson title<input type="text" id="ti" maxlength="44" value="Iron on Your Plate"></label>
+    <div class="two"><label>Group<select id="gr"><option>Nutrition and health</option><option>Family and social life</option><option>Food and cooking</option></select></label>
+    <label><span>Points: <output id="xo">110</output> XP</span><input type="range" id="xr" min="10" max="150" step="5" value="110"></label></div>
+    <p class="note" id="note" aria-live="polite"></p>
+    <div class="row"><button class="btn" id="next"></button><button class="btn alt" id="back" hidden>Send back to writing</button></div>
+    <ul class="log" id="log" aria-label="Record of changes"></ul></div>
+  <div><div class="phone" id="ph"><div class="screen"><img class="cov" src="assets/img/l-iron.webp" alt=""><div class="bd"><div class="kind" id="pk"></div><h3 id="pt"></h3><div class="card">Where to find iron in plants, and the simple trick that helps your body absorb it.</div><p class="xp" id="px"></p></div><div class="go">Start lesson</div></div></div>
+  <p class="cap">What the learner sees. A simulation: nothing you type leaves this page.</p></div>
+</section>
+
+<section class="sec band"><div class="wrap">
+  <div class="split"><div class="tx"><h2>Your whole course on one screen</h2><p class="lead">Every lesson, its languages, its quiz and what is missing. Fix gaps in a batch: translations, covers, levels.</p><p>AI can draft and translate, one step at a time. A person reads it before a learner does.</p></div><img class="shot" src="assets/img/dash-lessons.webp" width="1155" height="560" alt="Lessons screen of the dashboard with illustrated lesson cards"></div>
+  <div class="split flip"><div class="ed"><label><span>Daily AI ceiling for this app: <output id="co">$2.00</output></span><input type="range" id="cr" min="0" max="10" step="0.5" value="2"></label><p id="cm" aria-live="polite" style="min-height:5em"></p><p style="font-size:.93rem">An illustration of the control, not real spending.</p></div><div class="tx"><h2>You decide what the AI may spend</h2><p class="lead">Set ceilings by day and month. See what each part of the app spends, and on which model.</p><p>A model never raises its own limit. Only an administrator can.</p></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap split">
+  <div class="tx"><h2>Most questions never need an AI model</h2><p class="lead">The chat looks in your own content first. It pays for a model only when nothing else can answer.</p><p>That keeps costs low and answers tied to material your team approved. When the course does not cover something, the chat says so.</p></div>
+  <ol class="look" id="look" aria-label="Where the chat looks, in order"></ol>
+</div></section>
+
+<section class="sec band"><div class="wrap">
+  <div class="head"><h2>Everyone gets the controls they need, and no more</h2></div>
+  <div class="roles"><div role="tablist" aria-label="Roles" aria-orientation="vertical" id="rl"><button role="tab">Editor</button><button role="tab">Reviewer</button><button role="tab">Administrator</button><button role="tab">Funder or board</button></div><div role="tabpanel" aria-live="polite" id="rp"></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap"><div class="head"><h2>Start with a pilot</h2><p class="lead">One course, one group of learners, one clear question to answer.</p></div>
+  <ol class="start"><li><b>1</b><h3>Bring your material</h3><p>A PDF, a guide or a workshop you already run. We shape the first lessons together.</p></li><li><b>2</b><h3>Train two people</h3><p>One writes and one approves. They work on real lessons from the first session.</p></li><li><b>3</b><h3>Invite a small group</h3><p>Access codes control who enters and for how long. You see what they finish and where they stop.</p></li></ol></div></section>
+
+<section class="sec band end"><div class="wrap"><h2>See it with your own content</h2><p class="lead">Aivo Dash runs Avo today. It is in testing and not yet publicly hosted, so the first partners shape what comes next.</p><div class="row" style="justify-content:center"><a class="btn" href="https://calendly.com/hihowareyou404-proton/30min">Book a walkthrough</a><a class="btn alt" href="white-label.html">Make it your own app</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><strong style="color:#fff;font-size:1.2rem">Aivo Dash</strong><small>A product of Okinawa. © 2026. All rights reserved.</small></div><nav aria-label="Footer"><a href="avo.html">The app</a><a href="dashboard.html">The dashboard</a><a href="white-label.html">Your own app</a></nav></div></footer>
+<div class="toast" role="status"><img src="assets/img/avo.webp" alt=""><span></span></div>
+<script src="assets/game.js"></script><script>
+const $=s=>document.querySelector(s),esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let st=0,live={t:'Iron on Your Plate',g:'Nutrition and health',x:110};
+const N=['Change the title or the points. The phone keeps showing the published version.','The reviewer sees exactly what changed. Learners still see the old version.','Approved. One last step puts it in front of learners.','Published. The phone has the new version, with no app update.'],B=['Send for review','Approve the change','Publish','Edit again'];
+const log=[];const add=(w,t)=>{log.unshift([w,t]);$('#log').innerHTML=log.slice(0,5).map(l=>`<li><b>${l[0]}</b> ${esc(l[1])}</li>`).join('')};
+function phone(){$('#pt').textContent=live.t;$('#pk').textContent=live.g;$('#px').textContent=`Up to ${live.x} XP`}
+function draw(){[...$('#quest').children].forEach((l,i)=>{l.className=i<st||st===3?'past':i===st?'is':'';i===st?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});$('#note').textContent=N[st];$('#next').textContent=B[st];$('#back').hidden=!(st===1||st===2);['#ti','#gr','#xr'].forEach(s=>$(s).disabled=st!==0);$('#next').disabled=!$('#ti').value.trim()}
+$('#xr').oninput=e=>$('#xo').textContent=e.target.value;$('#ti').oninput=draw;
+$('#back').onclick=()=>{add('Reviewer','sent it back to writing');st=0;draw()};
+$('#next').onclick=()=>{const t=$('#ti').value.trim();if(st===0){add('Editor',`sent “${t}” for review`);Game.earn('w',30,'Sent for review.')}
+ if(st===1){add('Reviewer','approved the change');Game.earn('r',30,'Approved.')}
+ if(st===2){live={t,g:$('#gr').value,x:$('#xr').value};phone();const p=$('#ph');p.classList.remove('fresh');void p.offsetWidth;p.classList.add('fresh');add('Administrator',`published “${t}”`);Game.earn('p',60,'Your first lesson is live.')}
+ st=(st+1)%4;draw()};
+phone();draw();add('Record','every step is written here, with who did it');
+
+const K=[['Asked a moment ago?','It repeats the stored answer.'],['An ingredient?','It reads the verdict from your list.'],['A product or a place?','It searches your catalogue.'],['Something from a lesson?','It answers with the lesson’s own text.'],['Still nothing?','Only now may an AI model help, and only with passages from your course.']];
+$('#look').innerHTML=K.map((k,i)=>`<li><b>${i+1}</b><span><strong>${k[0]}</strong>${k[1]}</span></li>`).join('');
+const ceil=()=>{const v=+$('#cr').value;$('#co').textContent='$'+v.toFixed(2);$('#cm').textContent=v?`When the day reaches $${v.toFixed(2)}, the app stops calling AI models until tomorrow. Lessons, search and saved answers keep working.`:'At zero, no AI call is ever made. Lessons, search and saved answers keep working.'};$('#cr').oninput=ceil;ceil();
+
+const P=[['Writes and improves lessons',['Edit text, images, quizzes, points and levels','Turn a document into a draft, step by step','See the lesson as the learner will']],['Decides what is ready',['Compare the change with what is live','Approve it, or send it back with a reason','Can be limited to a country']],['Keeps the whole thing in order',['Give access by code, with limits on days, phones and questions','Set AI ceilings by day and month','Choose which data sources each country uses']],['Sees that the money is doing its work',['Costs by purpose, from the recorded calls','Activity by country, language and motivation','A record of who approved what, which is never deleted']]];
+tabs($('#rl'),(i,first)=>{$('#rp').innerHTML=`<h3 style="font-size:1.7rem">${P[i][0]}</h3><ul class="lead">${P[i][1].map(t=>`<li>${t}</li>`).join('')}</ul>`;if(!first)Game.earn('role'+i,10,'')});
+</script></body></html>
